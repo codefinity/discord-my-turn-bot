@@ -1,0 +1,10 @@
+"""Reads the computer's clock (driven adapter for the Clock port)."""
+
+from datetime import UTC, datetime
+
+from bot.core.ports.driven.clock import Clock
+
+
+class SystemClock(Clock):
+    async def now(self) -> datetime:
+        return datetime.now(UTC)
